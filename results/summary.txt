@@ -1,0 +1,24 @@
+Wed, 16 Dec 2026 19:27:54 +04
+go1.27.0 windows/amd64 CPUs: 12
+
+BLOCKING BUGS, 1 run each
+bug           version mode     deadlock_detector  leaked
+b01_mutex     buggy   solo     REPORTED           -
+b01_mutex     buggy   service  silent             1
+b01_mutex     fixed   solo     silent             -
+b01_mutex     fixed   service  silent             0
+b02_channel   buggy   solo     silent             -
+b02_channel   buggy   service  silent             1
+b02_channel   fixed   solo     silent             -
+b02_channel   fixed   service  silent             0
+
+NON-BLOCKING BUGS, 100 runs each
+bug           version wrong_runs   race_reports
+b03_counter   buggy   100/100      not tested
+b03_counter   fixed   0/100        not tested
+b04_withdraw  buggy   100/100      not tested
+b04_withdraw  fixed   0/100        not tested
+b05_close     buggy   100/100      not tested
+b05_close     fixed   0/100        not tested
+b06_loopvar   buggy   99/100       not tested
+b06_loopvar   fixed   0/100        not tested

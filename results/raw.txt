@@ -1,0 +1,4205 @@
+Wed, 16 Dec 2026 19:27:54 +04
+go1.27.0 windows/amd64 CPUs: 12
+
+===== b01_mutex buggy solo (exit 2)
+go1.27.0 | version: buggy | mode: solo
+fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [sync.Mutex.Lock]:
+internal/sync.runtime_SemacquireMutex(0x0?, 0xb0?, 0x27?)
+	C:/Program Files/Go/src/runtime/sema.go:95 +0x25
+internal/sync.(*Mutex).lockSlow(0x1f8e13de0100)
+	C:/Program Files/Go/src/internal/sync/mutex.go:149 +0x15a
+internal/sync.(*Mutex).Lock(...)
+	C:/Program Files/Go/src/internal/sync/mutex.go:70
+sync.(*Mutex).Lock(...)
+	C:/Program Files/Go/src/sync/mutex.go:46
+main.(*Account).Balance(0x1f8e13e3dcf8?)
+	C:/Users/Hesen/Desktop/go-bugs/b01_mutex/main.go:18 +0x4a
+main.(*Account).DepositBuggy(0x0?, 0x27?)
+	C:/Users/Hesen/Desktop/go-bugs/b01_mutex/main.go:28 +0x85
+main.buggy()
+	C:/Users/Hesen/Desktop/go-bugs/b01_mutex/main.go:39 +0x2f
+go-bugs/lab.Run(0x7ff6fb56c778?, 0x1f8e13e36000?)
+	C:/Users/Hesen/Desktop/go-bugs/lab/lab.go:30 +0x207
+main.main()
+	C:/Users/Hesen/Desktop/go-bugs/b01_mutex/main.go:42 +0x25
+
+===== b01_mutex buggy service (exit 0)
+go1.27.0 | version: buggy | mode: service
+service: still answering 1
+service: still answering 2
+service: still answering 3
+goroutines alive (1 = only main): 2
+--- leak profile ---
+goroutineleak profile: total 1
+1 @ 0x7ff6fb3ec56a 0x7ff6fb3cade5 0x7ff6fb3cadb7 0x7ff6fb3ed485 0x7ff6fb3f965a 0x7ff6fb458b4a 0x7ff6fb458b28 0x7ff6fb458b2c 0x7ff6fb458c45 0x7ff6fb458e4f 0x7ff6fb3f2661
+#	0x7ff6fb3ed484	internal/sync.runtime_SemacquireMutex+0x24	C:/Program Files/Go/src/runtime/sema.go:95
+#	0x7ff6fb3f9659	internal/sync.(*Mutex).lockSlow+0x159		C:/Program Files/Go/src/internal/sync/mutex.go:149
+#	0x7ff6fb458b49	internal/sync.(*Mutex).Lock+0x49		C:/Program Files/Go/src/internal/sync/mutex.go:70
+#	0x7ff6fb458b27	sync.(*Mutex).Lock+0x27				C:/Program Files/Go/src/sync/mutex.go:46
+#	0x7ff6fb458b2b	main.(*Account).Balance+0x2b			C:/Users/Hesen/Desktop/go-bugs/b01_mutex/main.go:18
+#	0x7ff6fb458c44	main.(*Account).DepositBuggy+0x84		C:/Users/Hesen/Desktop/go-bugs/b01_mutex/main.go:28
+#	0x7ff6fb458e4e	main.buggy+0x2e					C:/Users/Hesen/Desktop/go-bugs/b01_mutex/main.go:39
+
+
+===== b01_mutex fixed solo (exit 0)
+go1.27.0 | version: fixed | mode: solo
+balance is 100
+program ended normally
+
+===== b01_mutex fixed service (exit 0)
+go1.27.0 | version: fixed | mode: service
+balance is 100
+service: still answering 1
+service: still answering 2
+service: still answering 3
+goroutines alive (1 = only main): 1
+--- leak profile ---
+goroutineleak profile: total 0
+
+===== b02_channel buggy solo (exit 0)
+go1.27.0 | version: buggy | mode: solo
+timeout, caller gave up
+program ended normally
+
+===== b02_channel buggy service (exit 0)
+go1.27.0 | version: buggy | mode: service
+timeout, caller gave up
+service: still answering 1
+service: still answering 2
+service: still answering 3
+goroutines alive (1 = only main): 2
+--- leak profile ---
+goroutineleak profile: total 1
+1 @ 0x7ff627ecddaa 0x7ff627e60f5c 0x7ff627e60b57 0x7ff627f3a8b6 0x7ff627ed3fc1
+#	0x7ff627f3a8b5	main.request.func1+0x35	C:/Users/Hesen/Desktop/go-bugs/b02_channel/main.go:17
+
+
+===== b02_channel fixed solo (exit 0)
+go1.27.0 | version: fixed | mode: solo
+timeout, caller gave up
+program ended normally
+
+===== b02_channel fixed service (exit 0)
+go1.27.0 | version: fixed | mode: service
+timeout, caller gave up
+service: still answering 1
+service: still answering 2
+service: still answering 3
+goroutines alive (1 = only main): 1
+--- leak profile ---
+goroutineleak profile: total 0
+
+===== b03_counter buggy normal run 1 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 2 (exit 0)
+WRONG counter = 994 expected 1000
+
+===== b03_counter buggy normal run 3 (exit 0)
+WRONG counter = 996 expected 1000
+
+===== b03_counter buggy normal run 4 (exit 0)
+WRONG counter = 990 expected 1000
+
+===== b03_counter buggy normal run 5 (exit 0)
+WRONG counter = 984 expected 1000
+
+===== b03_counter buggy normal run 6 (exit 0)
+WRONG counter = 986 expected 1000
+
+===== b03_counter buggy normal run 7 (exit 0)
+WRONG counter = 987 expected 1000
+
+===== b03_counter buggy normal run 8 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 9 (exit 0)
+WRONG counter = 984 expected 1000
+
+===== b03_counter buggy normal run 10 (exit 0)
+WRONG counter = 982 expected 1000
+
+===== b03_counter buggy normal run 11 (exit 0)
+WRONG counter = 994 expected 1000
+
+===== b03_counter buggy normal run 12 (exit 0)
+WRONG counter = 982 expected 1000
+
+===== b03_counter buggy normal run 13 (exit 0)
+WRONG counter = 990 expected 1000
+
+===== b03_counter buggy normal run 14 (exit 0)
+WRONG counter = 984 expected 1000
+
+===== b03_counter buggy normal run 15 (exit 0)
+WRONG counter = 983 expected 1000
+
+===== b03_counter buggy normal run 16 (exit 0)
+WRONG counter = 982 expected 1000
+
+===== b03_counter buggy normal run 17 (exit 0)
+WRONG counter = 971 expected 1000
+
+===== b03_counter buggy normal run 18 (exit 0)
+WRONG counter = 993 expected 1000
+
+===== b03_counter buggy normal run 19 (exit 0)
+WRONG counter = 972 expected 1000
+
+===== b03_counter buggy normal run 20 (exit 0)
+WRONG counter = 983 expected 1000
+
+===== b03_counter buggy normal run 21 (exit 0)
+WRONG counter = 993 expected 1000
+
+===== b03_counter buggy normal run 22 (exit 0)
+WRONG counter = 992 expected 1000
+
+===== b03_counter buggy normal run 23 (exit 0)
+WRONG counter = 999 expected 1000
+
+===== b03_counter buggy normal run 24 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 25 (exit 0)
+WRONG counter = 976 expected 1000
+
+===== b03_counter buggy normal run 26 (exit 0)
+WRONG counter = 990 expected 1000
+
+===== b03_counter buggy normal run 27 (exit 0)
+WRONG counter = 997 expected 1000
+
+===== b03_counter buggy normal run 28 (exit 0)
+WRONG counter = 991 expected 1000
+
+===== b03_counter buggy normal run 29 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 30 (exit 0)
+WRONG counter = 994 expected 1000
+
+===== b03_counter buggy normal run 31 (exit 0)
+WRONG counter = 987 expected 1000
+
+===== b03_counter buggy normal run 32 (exit 0)
+WRONG counter = 993 expected 1000
+
+===== b03_counter buggy normal run 33 (exit 0)
+WRONG counter = 993 expected 1000
+
+===== b03_counter buggy normal run 34 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 35 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 36 (exit 0)
+WRONG counter = 987 expected 1000
+
+===== b03_counter buggy normal run 37 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 38 (exit 0)
+WRONG counter = 977 expected 1000
+
+===== b03_counter buggy normal run 39 (exit 0)
+WRONG counter = 996 expected 1000
+
+===== b03_counter buggy normal run 40 (exit 0)
+WRONG counter = 965 expected 1000
+
+===== b03_counter buggy normal run 41 (exit 0)
+WRONG counter = 982 expected 1000
+
+===== b03_counter buggy normal run 42 (exit 0)
+WRONG counter = 993 expected 1000
+
+===== b03_counter buggy normal run 43 (exit 0)
+WRONG counter = 994 expected 1000
+
+===== b03_counter buggy normal run 44 (exit 0)
+WRONG counter = 990 expected 1000
+
+===== b03_counter buggy normal run 45 (exit 0)
+WRONG counter = 986 expected 1000
+
+===== b03_counter buggy normal run 46 (exit 0)
+WRONG counter = 991 expected 1000
+
+===== b03_counter buggy normal run 47 (exit 0)
+WRONG counter = 984 expected 1000
+
+===== b03_counter buggy normal run 48 (exit 0)
+WRONG counter = 978 expected 1000
+
+===== b03_counter buggy normal run 49 (exit 0)
+WRONG counter = 991 expected 1000
+
+===== b03_counter buggy normal run 50 (exit 0)
+WRONG counter = 995 expected 1000
+
+===== b03_counter buggy normal run 51 (exit 0)
+WRONG counter = 991 expected 1000
+
+===== b03_counter buggy normal run 52 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 53 (exit 0)
+WRONG counter = 987 expected 1000
+
+===== b03_counter buggy normal run 54 (exit 0)
+WRONG counter = 977 expected 1000
+
+===== b03_counter buggy normal run 55 (exit 0)
+WRONG counter = 977 expected 1000
+
+===== b03_counter buggy normal run 56 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 57 (exit 0)
+WRONG counter = 992 expected 1000
+
+===== b03_counter buggy normal run 58 (exit 0)
+WRONG counter = 992 expected 1000
+
+===== b03_counter buggy normal run 59 (exit 0)
+WRONG counter = 994 expected 1000
+
+===== b03_counter buggy normal run 60 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 61 (exit 0)
+WRONG counter = 994 expected 1000
+
+===== b03_counter buggy normal run 62 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 63 (exit 0)
+WRONG counter = 976 expected 1000
+
+===== b03_counter buggy normal run 64 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 65 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 66 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 67 (exit 0)
+WRONG counter = 987 expected 1000
+
+===== b03_counter buggy normal run 68 (exit 0)
+WRONG counter = 995 expected 1000
+
+===== b03_counter buggy normal run 69 (exit 0)
+WRONG counter = 988 expected 1000
+
+===== b03_counter buggy normal run 70 (exit 0)
+WRONG counter = 987 expected 1000
+
+===== b03_counter buggy normal run 71 (exit 0)
+WRONG counter = 963 expected 1000
+
+===== b03_counter buggy normal run 72 (exit 0)
+WRONG counter = 991 expected 1000
+
+===== b03_counter buggy normal run 73 (exit 0)
+WRONG counter = 992 expected 1000
+
+===== b03_counter buggy normal run 74 (exit 0)
+WRONG counter = 991 expected 1000
+
+===== b03_counter buggy normal run 75 (exit 0)
+WRONG counter = 994 expected 1000
+
+===== b03_counter buggy normal run 76 (exit 0)
+WRONG counter = 990 expected 1000
+
+===== b03_counter buggy normal run 77 (exit 0)
+WRONG counter = 982 expected 1000
+
+===== b03_counter buggy normal run 78 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 79 (exit 0)
+WRONG counter = 989 expected 1000
+
+===== b03_counter buggy normal run 80 (exit 0)
+WRONG counter = 986 expected 1000
+
+===== b03_counter buggy normal run 81 (exit 0)
+WRONG counter = 981 expected 1000
+
+===== b03_counter buggy normal run 82 (exit 0)
+WRONG counter = 983 expected 1000
+
+===== b03_counter buggy normal run 83 (exit 0)
+WRONG counter = 990 expected 1000
+
+===== b03_counter buggy normal run 84 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 85 (exit 0)
+WRONG counter = 975 expected 1000
+
+===== b03_counter buggy normal run 86 (exit 0)
+WRONG counter = 992 expected 1000
+
+===== b03_counter buggy normal run 87 (exit 0)
+WRONG counter = 991 expected 1000
+
+===== b03_counter buggy normal run 88 (exit 0)
+WRONG counter = 972 expected 1000
+
+===== b03_counter buggy normal run 89 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 90 (exit 0)
+WRONG counter = 985 expected 1000
+
+===== b03_counter buggy normal run 91 (exit 0)
+WRONG counter = 995 expected 1000
+
+===== b03_counter buggy normal run 92 (exit 0)
+WRONG counter = 997 expected 1000
+
+===== b03_counter buggy normal run 93 (exit 0)
+WRONG counter = 995 expected 1000
+
+===== b03_counter buggy normal run 94 (exit 0)
+WRONG counter = 987 expected 1000
+
+===== b03_counter buggy normal run 95 (exit 0)
+WRONG counter = 973 expected 1000
+
+===== b03_counter buggy normal run 96 (exit 0)
+WRONG counter = 995 expected 1000
+
+===== b03_counter buggy normal run 97 (exit 0)
+WRONG counter = 988 expected 1000
+
+===== b03_counter buggy normal run 98 (exit 0)
+WRONG counter = 993 expected 1000
+
+===== b03_counter buggy normal run 99 (exit 0)
+WRONG counter = 991 expected 1000
+
+===== b03_counter buggy normal run 100 (exit 0)
+WRONG counter = 994 expected 1000
+
+===== b03_counter fixed normal run 1 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 2 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 3 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 4 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 5 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 6 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 7 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 8 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 9 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 10 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 11 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 12 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 13 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 14 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 15 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 16 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 17 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 18 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 19 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 20 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 21 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 22 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 23 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 24 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 25 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 26 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 27 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 28 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 29 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 30 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 31 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 32 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 33 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 34 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 35 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 36 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 37 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 38 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 39 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 40 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 41 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 42 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 43 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 44 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 45 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 46 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 47 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 48 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 49 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 50 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 51 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 52 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 53 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 54 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 55 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 56 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 57 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 58 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 59 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 60 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 61 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 62 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 63 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 64 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 65 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 66 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 67 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 68 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 69 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 70 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 71 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 72 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 73 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 74 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 75 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 76 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 77 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 78 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 79 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 80 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 81 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 82 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 83 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 84 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 85 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 86 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 87 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 88 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 89 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 90 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 91 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 92 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 93 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 94 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 95 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 96 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 97 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 98 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 99 (exit 0)
+OK counter = 1000
+
+===== b03_counter fixed normal run 100 (exit 0)
+OK counter = 1000
+
+===== b04_withdraw buggy normal run 1 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 2 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 3 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 4 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 5 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 6 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 7 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 8 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 9 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 10 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 11 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 12 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 13 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 14 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 15 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 16 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 17 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 18 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 19 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 20 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 21 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 22 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 23 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 24 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 25 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 26 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 27 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 28 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 29 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 30 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 31 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 32 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 33 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 34 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 35 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 36 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 37 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 38 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 39 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 40 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 41 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 42 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 43 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 44 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 45 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 46 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 47 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 48 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 49 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 50 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 51 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 52 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 53 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 54 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 55 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 56 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 57 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 58 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 59 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 60 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 61 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 62 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 63 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 64 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 65 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 66 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 67 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 68 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 69 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 70 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 71 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 72 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 73 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 74 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 75 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 76 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 77 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 78 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 79 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 80 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 81 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 82 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 83 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 84 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 85 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 86 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 87 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 88 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 89 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 90 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 91 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 92 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 93 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 94 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 95 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 96 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 97 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 98 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 99 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw buggy normal run 100 (exit 0)
+WRONG balance = -900 expected 0
+
+===== b04_withdraw fixed normal run 1 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 2 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 3 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 4 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 5 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 6 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 7 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 8 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 9 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 10 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 11 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 12 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 13 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 14 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 15 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 16 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 17 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 18 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 19 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 20 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 21 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 22 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 23 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 24 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 25 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 26 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 27 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 28 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 29 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 30 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 31 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 32 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 33 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 34 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 35 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 36 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 37 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 38 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 39 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 40 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 41 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 42 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 43 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 44 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 45 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 46 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 47 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 48 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 49 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 50 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 51 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 52 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 53 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 54 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 55 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 56 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 57 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 58 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 59 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 60 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 61 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 62 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 63 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 64 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 65 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 66 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 67 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 68 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 69 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 70 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 71 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 72 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 73 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 74 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 75 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 76 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 77 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 78 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 79 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 80 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 81 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 82 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 83 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 84 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 85 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 86 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 87 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 88 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 89 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 90 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 91 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 92 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 93 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 94 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 95 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 96 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 97 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 98 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 99 (exit 0)
+OK balance = 0
+
+===== b04_withdraw fixed normal run 100 (exit 0)
+OK balance = 0
+
+===== b05_close buggy normal run 1 (exit 2)
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 2 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 3 (exit 2)
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 15 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 4 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 5 (exit 2)
+panic: close of closed channel
+
+goroutine 26 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 20 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 6 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 7 (exit 2)
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 8 (exit 2)
+panic: close of closed channel
+
+goroutine 28 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 27 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 9 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 10 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 11 (exit 2)
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 12 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 13 (exit 2)
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 14 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 15 (exit 2)
+panic: close of closed channel
+
+goroutine 20 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 27 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 26 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 16 (exit 2)
+panic: close of closed channel
+
+goroutine 23 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 20 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 17 (exit 2)
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 18 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 19 (exit 2)
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 15 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 20 (exit 2)
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 20 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 21 (exit 2)
+panic: close of closed channel
+
+goroutine 29 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 23 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 22 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 23 (exit 2)
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 24 (exit 2)
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 20 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 25 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 25 (exit 2)
+panic: close of closed channel
+
+goroutine 15 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 26 (exit 2)
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 27 (exit 2)
+panic: close of closed channel
+
+goroutine 25 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 28 (exit 2)
+panic: close of closed channel
+
+goroutine 29 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 20 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 29 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 15 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 30 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 31 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 32 (exit 2)
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 27 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 29 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 33 (exit 2)
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 34 (exit 2)
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 35 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 36 (exit 2)
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 37 (exit 2)
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 38 (exit 2)
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 25 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 28 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 39 (exit 2)
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 40 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 41 (exit 2)
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 42 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 43 (exit 2)
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 20 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 44 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 45 (exit 2)
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 46 (exit 2)
+panic: close of closed channel
+
+goroutine 25 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 47 (exit 2)
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 48 (exit 2)
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 49 (exit 2)
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 50 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 51 (exit 2)
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 52 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 53 (exit 2)
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 54 (exit 2)
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 55 (exit 2)
+panic: close of closed channel
+
+goroutine 28 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 23 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 56 (exit 2)
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 57 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 58 (exit 2)
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 59 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 60 (exit 2)
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 61 (exit 2)
+panic: close of closed channel
+
+goroutine 25 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 29 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 62 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 15 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 63 (exit 2)
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 64 (exit 2)
+panic: close of closed channel
+
+goroutine 20 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 29 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 27 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 65 (exit 2)
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 66 (exit 2)
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 67 (exit 2)
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 68 (exit 2)
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 29 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 69 (exit 2)
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 70 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 71 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 72 (exit 2)
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 73 (exit 2)
+panic: close of closed channel
+
+goroutine 25 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 23 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 27 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 28 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 74 (exit 2)
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 23 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 27 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 75 (exit 2)
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 76 (exit 2)
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 77 (exit 2)
+panic: close of closed channel
+
+goroutine 22 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 28 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 19 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 26 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 78 (exit 2)
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 79 (exit 2)
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 80 (exit 2)
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 81 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 82 (exit 2)
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 83 (exit 2)
+panic: close of closed channel
+
+goroutine 15 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 84 (exit 2)
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 15 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 85 (exit 2)
+panic: close of closed channel
+
+goroutine 25 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 26 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 86 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 87 (exit 2)
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 88 (exit 2)
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 89 (exit 2)
+panic: close of closed channel
+
+goroutine 25 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 28 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 23 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 90 (exit 2)
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 91 (exit 2)
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 92 (exit 2)
+panic: close of closed channel
+
+goroutine 7 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 12 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 93 (exit 2)
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 94 (exit 2)
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 95 (exit 2)
+panic: close of closed channel
+
+goroutine 13 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 96 (exit 2)
+panic: close of closed channel
+
+goroutine 23 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 28 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 97 (exit 2)
+panic: close of closed channel
+
+goroutine 26 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 24 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 21 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 98 (exit 2)
+panic: close of closed channel
+
+goroutine 10 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 8 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 99 (exit 2)
+panic: close of closed channel
+
+goroutine 11 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 16 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close buggy normal run 100 (exit 2)
+panic: close of closed channel
+
+goroutine 9 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+panic: close of closed channel
+
+goroutine 14 [running]:
+main.main.func1()
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:30 +0xaf
+created by main.main in goroutine 1
+	C:/Users/Hesen/Desktop/go-bugs/b05_close/main.go:19 +0xa7
+
+===== b05_close fixed normal run 1 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 2 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 3 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 4 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 5 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 6 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 7 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 8 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 9 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 10 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 11 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 12 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 13 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 14 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 15 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 16 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 17 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 18 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 19 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 20 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 21 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 22 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 23 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 24 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 25 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 26 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 27 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 28 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 29 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 30 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 31 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 32 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 33 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 34 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 35 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 36 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 37 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 38 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 39 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 40 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 41 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 42 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 43 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 44 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 45 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 46 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 47 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 48 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 49 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 50 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 51 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 52 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 53 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 54 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 55 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 56 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 57 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 58 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 59 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 60 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 61 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 62 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 63 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 64 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 65 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 66 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 67 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 68 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 69 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 70 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 71 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 72 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 73 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 74 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 75 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 76 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 77 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 78 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 79 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 80 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 81 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 82 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 83 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 84 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 85 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 86 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 87 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 88 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 89 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 90 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 91 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 92 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 93 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 94 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 95 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 96 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 97 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 98 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 99 (exit 0)
+OK channel closed once
+
+===== b05_close fixed normal run 100 (exit 0)
+OK channel closed once
+
+===== b06_loopvar buggy normal run 1 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 2 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 3 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 4 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 5 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 6 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar buggy normal run 7 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 8 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 9 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 10 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 11 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 12 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 13 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 14 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 15 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 16 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 17 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 18 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 19 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 20 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 21 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 22 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 23 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 24 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 25 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 26 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 27 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 28 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 29 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 30 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 31 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 32 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 33 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 34 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 35 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 36 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 37 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 38 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 39 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 40 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 41 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 42 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 43 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 44 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 45 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 46 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 47 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 48 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 49 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 50 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 51 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 52 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 53 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 54 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 55 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 56 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 57 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 58 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 59 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 60 (exit 0)
+WRONG saw only 4 different values, expected 5
+
+===== b06_loopvar buggy normal run 61 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 62 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 63 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 64 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 65 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 66 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 67 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 68 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 69 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 70 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 71 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 72 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 73 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 74 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 75 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 76 (exit 0)
+WRONG saw only 4 different values, expected 5
+
+===== b06_loopvar buggy normal run 77 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 78 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 79 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 80 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 81 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 82 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 83 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 84 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 85 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 86 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 87 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 88 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 89 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 90 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 91 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 92 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 93 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 94 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 95 (exit 0)
+WRONG saw only 3 different values, expected 5
+
+===== b06_loopvar buggy normal run 96 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar buggy normal run 97 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 98 (exit 0)
+WRONG saw only 4 different values, expected 5
+
+===== b06_loopvar buggy normal run 99 (exit 0)
+WRONG saw only 1 different values, expected 5
+
+===== b06_loopvar buggy normal run 100 (exit 0)
+WRONG saw only 2 different values, expected 5
+
+===== b06_loopvar fixed normal run 1 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 2 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 3 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 4 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 5 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 6 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 7 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 8 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 9 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 10 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 11 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 12 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 13 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 14 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 15 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 16 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 17 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 18 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 19 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 20 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 21 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 22 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 23 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 24 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 25 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 26 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 27 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 28 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 29 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 30 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 31 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 32 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 33 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 34 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 35 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 36 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 37 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 38 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 39 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 40 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 41 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 42 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 43 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 44 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 45 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 46 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 47 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 48 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 49 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 50 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 51 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 52 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 53 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 54 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 55 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 56 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 57 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 58 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 59 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 60 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 61 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 62 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 63 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 64 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 65 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 66 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 67 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 68 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 69 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 70 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 71 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 72 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 73 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 74 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 75 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 76 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 77 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 78 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 79 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 80 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 81 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 82 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 83 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 84 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 85 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 86 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 87 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 88 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 89 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 90 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 91 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 92 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 93 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 94 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 95 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 96 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 97 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 98 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 99 (exit 0)
+OK saw 5 different values
+
+===== b06_loopvar fixed normal run 100 (exit 0)
+OK saw 5 different values
